@@ -315,7 +315,7 @@ additional peak heap, while `randomblob(4096)` transiently allocated 4096 bytes.
 The exception covers SQLite internals only; prepared-statement registration,
 result/field bounds, VM budgets, explicit ownership, and error handling remain
 mandatory. PostgreSQL's request allocation contract is unchanged. See
-[ADR 0013](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0013-worker-local-sql.md).
+[ADR 0013](https://github.com/kiensony/uWebZockets/blob/9582d307c207a1025e44995c23bfb977d081d74c/docs/adr/0013-worker-local-sql.md) (pinned to the PR head until merge).
 
 ## Diagnostics and verification
 

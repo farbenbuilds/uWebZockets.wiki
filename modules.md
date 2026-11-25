@@ -89,5 +89,5 @@ external system.
 SQL is a Zig-only optional module. The C ABI does not expose module hooks or
 SQL handles; expanding it requires a separate ABI decision and consumer tests.
 
-See [the lifecycle decision](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0012-worker-module-lifecycle.md) and
+See [the lifecycle decision](https://github.com/kiensony/uWebZockets/blob/9582d307c207a1025e44995c23bfb977d081d74c/docs/adr/0012-worker-module-lifecycle.md) (pinned to the PR head until merge) and
 [SQL](sql) for the first resource owner.
