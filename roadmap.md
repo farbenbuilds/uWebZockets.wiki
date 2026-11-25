@@ -1,5 +1,10 @@
 # Roadmap and Boundaries
 
+> Some benchmark records referenced here originally included raw evidence
+> archives. Those archives are not committed; each linked README records the
+> omitted archive digest and states that clean-clone replay is unavailable.
+
+
 This page is the honest map of what µWebZockets does, what it deliberately does
 not do, and why. It exists so a developer can decide whether a missing feature
 is a defect, a scoped decision, or pending work.

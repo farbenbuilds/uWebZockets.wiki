@@ -1,5 +1,10 @@
 # QUIC and HTTP/3
 
+> Some benchmark records referenced here originally included raw evidence
+> archives. Those archives are not committed; each linked README records the
+> omitted archive digest and states that clean-clone replay is unavailable.
+
+
 `init_http3` creates isolated TLS 1.3 contexts: TCP advertises `h2` and
 `http/1.1`, while QUIC advertises only `h3`. Register the same HTTP handlers,
 then bind the QUIC endpoint with `listen_udp`. The `App` value must remain at a

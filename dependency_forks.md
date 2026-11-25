@@ -2,6 +2,11 @@
 
 # Maintained Dependency Fork Policy
 
+> Some benchmark records referenced here originally included raw evidence
+> archives. Those archives are not committed; each linked README records the
+> omitted archive digest and states that clean-clone replay is unavailable.
+
+
 - Status: normative, 2026-10-24
 - Decisions: [ADR 0005](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0005-libxev-fork.md) for libxev,
   [ADR 0006](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0006-dependency-forks.md) for lsquic and h1spec

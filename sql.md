@@ -1,5 +1,10 @@
 # SQL
 
+> Some benchmark records referenced here originally included raw evidence
+> archives. Those archives are not committed; each linked README records the
+> omitted archive digest and states that clean-clone replay is unavailable.
+
+
 The Zig-only `uz.sql` module is enabled with `-Dsql=true`. Add `-Dsqlite=true`
 for the pinned SQLite backend. Both flags default to false; PostgreSQL-only
 builds do not link SQLite. The C ABI has no SQL symbols.
