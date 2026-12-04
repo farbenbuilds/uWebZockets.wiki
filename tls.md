@@ -40,7 +40,7 @@ pub fn main(init: std.process.Init) !void {
 ```
 
 ```sh
-zig build https_server -Doptimize=ReleaseSafe
+zig build https_server -Doptimize=safe
 curl -k https://127.0.0.1:3443/
 ```
 
@@ -219,7 +219,7 @@ the single-application `init_https`, `init_https_ephemeral`, `init_https_mtls`,
 `init_http3`, and `init_http3_ephemeral` APIs are unchanged.
 
 ```sh
-zig build tls_cluster -Doptimize=ReleaseSafe
+zig build tls_cluster -Doptimize=safe
 ```
 
 In another terminal:

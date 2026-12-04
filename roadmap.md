@@ -9,7 +9,25 @@ This page is the honest map of what µWebZockets does, what it deliberately does
 not do, and why. It exists so a developer can decide whether a missing feature
 is a defect, a scoped decision, or pending work.
 
-## 2.3.0 implementation in progress
+## Closed in 2.5.0
+
+- Zig 0.17.1 is the required compiler, with `safe` and `fast` optimization
+  spellings and a libxev integration pin on `uwz/zig-0.17`.
+- Optional `uz.proto` and `uz.grpc` modules add a bounded, allocation-free
+  Protobuf codec and unary, client-streaming, server-streaming, and
+  bidirectional gRPC over h2c or TLS HTTP/2.
+- The generic HTTP/2 profile interface, `-Dh2-max-streams` (8 to 128), and
+  `App.set_http2_profile` support the gRPC transport without changing the
+  ordinary eight-stream routing path.
+- Repository tests moved to the root `tests/` tree; the fetched package ships
+  only library sources, headers, licenses, and documentation.
+- LSQ-023 through LSQ-028 security backports are pinned through the maintained
+  lsquic fork.
+
+The OTLP exporter, gRPC compression codec, live WebTransport activation, and a
+native macOS runtime claim remain outside this release.
+
+## Source work delivered through 2.5.0
 
 The optional [SQL module](sql) now has PostgreSQL protocol/authentication,
 verified TLS, bounded worker pools, typed rows, pipelined bound statements,
@@ -25,8 +43,8 @@ or the earlier deliberate boundaries. The strict PostgreSQL TLS allocation
 audit also fails on upstream BoringSSL record-buffer allocations; the SQLite
 exception does not cover TLS. The current HttpArena adapter proposal has
 independent review and retained correctness evidence, while its real release
-pin and complete upstream run remain pending. The full evidence ledger is
-`tasks/todo.md`; final release acceptance is still in progress.
+pin and complete upstream run remain pending. The SQL benchmark acceptance remains future work; 2.5.0 ships the source
+and correctness changes for SQL plus the optional Protobuf/gRPC modules.
 
 ## Closed in 1.7.0
 
@@ -198,13 +216,13 @@ condition that would change it.
 | WebTransport is not live yet | ADR 0001 is accepted for implementation through the maintained lsquic fork, but the live path stays capability-gated until extended CONNECT, server-initiated unidirectional streams, reset-at, and the compliance gate land; see [ADR 0001](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0001-http3-datagram-and-webtransport.md) |
 | HTTP/3 does not advance the metrics registry | The engine has no registry handle without new plumbing through the transport; records are emitted instead |
 | kTLS is a standalone helper, not an integrated offload | Secret and sequence inspection exists, but an audited TCP record-layer handoff covering control messages and KeyUpdate has not been established. `uz.ktls` remains available to applications that manage their own records |
-| MemorySanitizer does not instrument Zig code | Permanent decision dated 2026-10-19: Zig 0.16 emits no MSan instrumentation, so the MSan gate covers the pinned C/C++ dependency boundary ([CI_CD_PIPELINE.md](https://github.com/farbenbuilds/uWebZockets/blob/main/CI_CD_PIPELINE.md#memorysanitizer-contract-permanent-2026-10-19)) |
+| MemorySanitizer does not instrument Zig code | Permanent decision dated 2026-10-19: The pinned Zig compiler emits no MSan instrumentation for Zig code, so the MSan gate covers the pinned C/C++ dependency boundary ([CI_CD_PIPELINE.md](https://github.com/farbenbuilds/uWebZockets/blob/main/CI_CD_PIPELINE.md#memorysanitizer-contract-permanent-2026-10-19)) |
 | BSD targets have no runtime CI | No hosted GitHub runners exist for the BSDs; the shared build graph is compiled but not executed in CI |
 | Windows runtime is gated on native CI | The accept overlay and queued-close fixes landed in 1.9.0 and the workflow now runs the test suite, but official support starts only when that job is green for the release commit; see [Windows runtime blocker details](#windows-runtime-blocker-details) and [ADR 0004](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0004-windows-iocp-accept-and-queued-close.md). No Windows binaries are published |
 | macOS workers are unpinned | The platform exposes no hard-affinity API |
 | The client is HTTP/1.1 only | It is deliberately small: no DNS resolution (numeric addresses only), no redirects, no cookies, no proxy support, no connection pooling, no mTLS, and no HTTP/2 or HTTP/3 client |
 | The C ABI is a high-level subset | Opaque handles and fixed capacities target C/C++ consumers; the low-level HTTP/2, HPACK, HTTP/3-extension, WebTransport, UDP, and client modules are Zig-only |
-| Zig 0.16.0 is the only supported toolchain | It is the latest usable release without known breaking defects for this codebase. Pre-1.0 toolchains churn; pin the exact compiler |
+| Zig 0.17.1 is the only supported toolchain | It is the latest usable release without known breaking defects for this codebase. Pre-1.0 toolchains churn; pin the exact compiler |
 
 ## Windows runtime blocker details
 

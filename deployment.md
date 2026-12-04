@@ -134,7 +134,7 @@ try app.run();
   [ADR 0004](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0004-windows-iocp-accept-and-queued-close.md).
 - Sanitizer coverage is native Linux only. MemorySanitizer instruments the
   pinned C/C++ dependencies, not Zig code. The dependency-boundary smoke is the
-  permanent MSan contract as of 2026-10-19: Zig 0.16 emits no MSan
+  permanent MSan contract as of 2026-10-19: the pinned Zig compiler emits no MSan
   instrumentation, and full BoringSSL instrumentation would need a second TLS
   toolchain. Plan an independent review for Zig-side memory questions. See
   [CI_CD_PIPELINE.md](https://github.com/farbenbuilds/uWebZockets/blob/main/CI_CD_PIPELINE.md#memorysanitizer-contract-permanent-2026-10-19).
@@ -150,7 +150,7 @@ try app.run();
   removed.
 - Pin a release tag or full commit in your own `build.zig.zon`; do not track a
   branch.
-- The build needs only Zig 0.16.0; C/C++ dependencies compile with `zig cc` and
+- The build needs only Zig 0.17.1; C/C++ dependencies compile with `zig cc` and
   `zig c++` from pinned sources.
 - Release tags are source distributions: there are no per-platform binary
   archives. Consumers fetch a tag with `zig fetch`, and the package manifest
@@ -163,8 +163,8 @@ The repository's gates are the baseline; reproduce them for your revision:
 
 ```sh
 zig build test --summary all
-zig build test -Dsanitize=true -Doptimize=ReleaseSafe --summary all
-zig build fuzz --fuzz=100K -Doptimize=ReleaseSafe
+zig build test -Dsanitize=true -Doptimize=safe --summary all
+zig build fuzz --fuzz=100K -Doptimize=safe
 ```
 
 Plus the external gates: Autobahn (517/517 accepted), h1spec, and the HTTP/3

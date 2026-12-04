@@ -1,6 +1,6 @@
 # Architecture
 
-µWebZockets is a transport-agnostic Zig 0.16.0 server library built around one
+µWebZockets is a transport-agnostic Zig 0.17.1 server library built around one
 idea: every byte of I/O and protocol state lives in a bounded, startup-allocated
 slab, and no thread ever touches another thread's slab. This document covers the
 runtime architecture. See [memory_model.md](memory_model) for allocation and

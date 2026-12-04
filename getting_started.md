@@ -1,7 +1,7 @@
 # Getting Started
 
 This guide takes you from a checkout to a running server and points at the
-right document for each next step. It assumes Zig 0.16.0.
+right document for each next step. It assumes Zig 0.17.1.
 
 ## Install
 
@@ -11,7 +11,7 @@ With Nix installed, the shortest path is:
 git clone https://github.com/farbenbuilds/uWebZockets.git
 cd uWebZockets
 nix develop
-zig build hello_world -Doptimize=ReleaseSafe
+zig build hello_world -Doptimize=safe
 ```
 
 In another terminal:
@@ -165,7 +165,7 @@ not supported. See [tls.md](tls#tls-enabled-clusters).
 | `zig build rpc_server` | Typed JSON-RPC procedures |
 | `zig build http3_server` | HTTP/3 over QUIC with an in-memory certificate |
 
-Every step appends `-Doptimize=ReleaseSafe` for production builds. Walkthroughs
+Every step appends `-Doptimize=safe` for production builds. Walkthroughs
 live in [examples/readme_examples_test.md](https://github.com/farbenbuilds/uWebZockets/blob/main/examples/readme_examples_test.md).
 
 ## Where to go next

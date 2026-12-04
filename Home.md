@@ -17,6 +17,8 @@ limits. Decision records stay in the repository under
 
 - [HTTP/1.1](http)
 - [HTTP/2](http2)
+- [Protobuf](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/proto.md)
+- [gRPC](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/grpc.md)
 - [WebSocket](websocket)
 - [QUIC and HTTP/3](quic)
 - [JSON-RPC](json_rpc)

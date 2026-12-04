@@ -55,17 +55,21 @@ active one.
 
 ## Capacities
 
-The stream count is fixed at eight concurrent streams per connection. Per-stream
-metadata follows `ServerConfig`:
+The default stream count is eight concurrent streams per connection. The
+`-Dh2-max-streams` build option accepts 8 through 128 for benchmark and
+specialized builds; ordinary library consumers keep eight. Per-stream metadata
+follows `ServerConfig`:
 
 - `with_max_h2_header_block_size`
 - `with_max_h2_body_size`
 - `with_max_h2_response_header_size`
 - `with_max_h2_response_header_count`
+- `with_max_h2_profile_state_size` when an application profile is installed
 
 Oversized input is rejected with a structured error rather than a dropped
-connection. Raising the concurrent stream count requires specializing the
-connection type and is tracked in [roadmap.md](roadmap).
+connection. `App.set_http2_profile` installs the optional generic profile used
+by `uz.grpc`; profiles are worker-local and must be registered before listeners
+bind.
 
 ## Observability
 

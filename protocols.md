@@ -14,6 +14,8 @@ ownership rules, capacity limits, and compliance status.
 | HTTP/3 | [quic.md](quic) | QUIC, QPACK, WebTransport status, RFC 10008 `QUERY` |
 | WebSocket | [websocket.md](websocket) | RFC 6455, RFC 7692 compression, pub/sub, heartbeats |
 | JSON-RPC | [json_rpc.md](json_rpc) | JSON-RPC 2.0 services and typed procedures |
+| Protobuf | [docs/proto.md](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/proto.md) | Optional `uz.proto`: bounded, allocation-free wire codec |
+| gRPC | [docs/grpc.md](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/grpc.md) | Optional `uz.grpc`: unary and streaming over HTTP/2 |
 | HTTPS and TLS | [tls.md](tls) | Certificates, ALPN, 0-RTT policy, mTLS |
 | HTTP client | [client.md](client) | Bounded outbound HTTP/1.1 over TCP and TLS |
 
@@ -64,6 +66,7 @@ Lower-level methods such as `end_with_headers`, `begin_chunked`, and
 | HTTP/1.1 | h1spec suite plus deterministic adversarial cases in the unit suite |
 | HTTP/2 | Bounded RFC 9113 routing; one RFC 8441 WebSocket tunnel per connection |
 | HTTP/3 | Bounded RFC 9114 request/response routing verified against curl/ngtcp2 and aioquic; extended CONNECT, WebTransport, push, and application datagrams remain helper-only |
+| Protobuf/gRPC | Optional `uz.proto` and `uz.grpc` modules behind `-Dproto` / `-Dgrpc`; unary, client-streaming, server-streaming, and bidirectional calls over h2c and TLS `h2`, plus grpcurl interop and bounded fuzz targets |
 | HTTP extensions | RFC 10008 `QUERY` routing with syntactic content-type checks; opt-in `TRACE` routing across HTTP/1.1, HTTP/2, HTTP/3, and the client |
 
 See [operations.md](operations) for the full verification matrix and

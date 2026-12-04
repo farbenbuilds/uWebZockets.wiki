@@ -6,7 +6,7 @@ the [README](https://github.com/farbenbuilds/uWebZockets/blob/main/README.md) fo
 
 ## Requirements
 
-- Zig 0.16.0
+- Zig 0.17.1
 - A build target: Linux or macOS are supported; Windows has native compile and
   runtime jobs; FreeBSD, NetBSD, OpenBSD, and DragonFlyBSD are community targets
   (see [Platform support](#platform-support))
@@ -26,7 +26,7 @@ git clone https://github.com/farbenbuilds/uWebZockets.git
 cd uWebZockets
 nix develop
 zig build test --summary all
-zig build -Doptimize=ReleaseSafe
+zig build -Doptimize=safe
 ```
 
 Add `--recurse-submodules` to the clone when running the h1spec compliance
@@ -37,10 +37,10 @@ fuzz, and example construction lives in focused modules under `builds/`.
 Build the edge and kernel-bypass artifacts explicitly:
 
 ```sh
-zig build wasm-freestanding -Doptimize=ReleaseSafe
-zig build wasm-wasi -Doptimize=ReleaseSafe
+zig build wasm-freestanding -Doptimize=safe
+zig build wasm-wasi -Doptimize=safe
 zig build ebpf
-zig build all-targets -Doptimize=ReleaseSafe
+zig build all-targets -Doptimize=safe
 ```
 
 The freestanding target exports linear memory for V8 isolate hosts. Both WASM
@@ -65,14 +65,14 @@ dynamic linker. Run the complete test graph with ASan, UBSan, LeakSanitizer,
 Zig C-UB checks, and frame pointers:
 
 ```sh
-zig build test -Dsanitize=true -Doptimize=ReleaseSafe --summary all
+zig build test -Dsanitize=true -Doptimize=safe --summary all
 ```
 
 Run the separate x86_64 Linux MemorySanitizer dependency-boundary smoke with
 origin tracking:
 
 ```sh
-zig build msan -Dmemory-sanitize=true -Doptimize=ReleaseSafe --summary all
+zig build msan -Dmemory-sanitize=true -Doptimize=safe --summary all
 ```
 
 Address/undefined sanitizer mode and MemorySanitizer mode are mutually
@@ -83,7 +83,7 @@ dependency-boundary smoke; it does not instrument Zig code or run the complete
 C ABI suite. Both modes use isolated vendor caches and run as separate CI steps.
 Threaded tests, including the cluster TLS lifecycle tests, run under ASan with
 `use_sigaltstack=0`: ASan installs an alternate signal stack per thread and
-unmaps whichever stack it finds on thread teardown, while Zig 0.16's
+unmaps whichever stack it finds on thread teardown, while Zig 0.17's
 thread-local stack is not page aligned. Leak detection, `halt_on_error`, and
 every other check stay enabled; only the deep-stack-overflow reporting path
 changes.
@@ -96,15 +96,15 @@ and use a separate vendor cache.
 
 ### Fuzzing
 
-`zig build test` runs the ordinary unit suite from `src/tests/main.zig`;
+`zig build test` runs the ordinary unit suite from `tests/main.zig`;
 production modules never import that suite. Protocol fuzzing has two layers:
 
 ```sh
-zig build fuzz --fuzz=100K -Doptimize=ReleaseSafe
-zig build oss-fuzz -Doptimize=ReleaseSafe
+zig build fuzz --fuzz=100K -Doptimize=safe
+zig build oss-fuzz -Doptimize=safe
 # or run the object and smoke steps separately:
-zig build oss-fuzz-objects -Doptimize=ReleaseSafe
-zig build oss-fuzz-smoke -Doptimize=ReleaseSafe
+zig build oss-fuzz-objects -Doptimize=safe
+zig build oss-fuzz-smoke -Doptimize=safe
 ```
 
 The Smith harness retains HTTP, query/Accept, zslay, extension-negotiation,
@@ -125,12 +125,12 @@ sanitizer boundary.
 
 ### Cross targets
 
-Without Nix, install Zig 0.16.0 and run the same Zig commands. The bundled zlib
+Without Nix, install Zig 0.17.1 and run the same Zig commands. The bundled zlib
 package compiles for the selected target, so cross builds need no external
 zlib prefix. A musl cross build is one command:
 
 ```sh
-zig build -Dtarget=aarch64-linux-musl -Doptimize=ReleaseSafe
+zig build -Dtarget=aarch64-linux-musl -Doptimize=safe
 ```
 
 Windows builds use the same package and require no MinGW zlib installation.
@@ -139,12 +139,12 @@ compile commands are:
 
 ```powershell
 zig build test-compile -Dtarget=x86_64-windows-gnu `
-  -Doptimize=ReleaseSafe --summary all
+  -Doptimize=safe --summary all
 zig build lib -Dtarget=x86_64-windows-gnu `
-  -Doptimize=ReleaseFast --summary all
+  -Doptimize=fast --summary all
 ```
 
-`zig build lib -Doptimize=ReleaseFast` installs the µWebZockets, BoringSSL,
+`zig build lib -Doptimize=fast` installs the µWebZockets, BoringSSL,
 lsquic, libdeflate, and zlib static archives under `zig-out/lib`. Applications
 that link these archives directly must also link libc, the C++ runtime, the
 installed `libz.a`, and the platform networking libraries required by those
@@ -156,7 +156,7 @@ The terminal development log is on by default and allocation-free. Run any
 example in a terminal:
 
 ```sh
-zig build chat_server -Doptimize=ReleaseSafe
+zig build chat_server -Doptimize=safe
 ```
 
 ```zig

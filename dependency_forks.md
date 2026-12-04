@@ -17,12 +17,12 @@ This page is the canonical rule for maintaining downstream forks of libxev,
 lsquic, and h1spec. It replaces local patch overlays and the assumption that a
 downstream fix must wait for an upstream release.
 
-## Current state (2026-11-10, 2.2.0 release line)
+## Current state (2026-12-04, 2.5.0 release line)
 
 | Dependency | Upstream | Maintained fork | Mirror branch | Integration branch | Pinned commit |
 | --- | --- | --- | --- | --- | --- |
-| libxev | `mitchellh/libxev` | `farbenbuilds/libxev` | `main` | `uwz/zig-0.16` | `c49f6dfb83038c146232472c063e4b2681d098d8` |
-| lsquic | `litespeedtech/lsquic` | `farbenbuilds/lsquic` | `master` | `uwz/main` | `85bd081c9103c077a7cc98271d09334d0f1043d4` |
+| libxev | `mitchellh/libxev` | `farbenbuilds/libxev` | `main` | `uwz/zig-0.17` | `b2b9304825fc8fe3c42a32d5308a554633bc8abf` |
+| lsquic | `litespeedtech/lsquic` | `farbenbuilds/lsquic` | `master` | `uwz/main` | `e09014948172e96666c9f7a450bfcdfde834d7bb` |
 | h1spec | `uNetworking/h1spec` | `farbenbuilds/h1spec` | `main` | `uwz/main` | `999ba9e8f318b1c0ebbff1278b98bc5833f1af18` |
 
 - `build.zig.zon` pins the libxev and lsquic fork commits. All four dependency
@@ -33,19 +33,21 @@ downstream fix must wait for an upstream release.
   `patch` or Perl.
 - `scripts/check_dependency_forks.sh` runs the libxev, lsquic, and h1spec
   provenance checks in lint and release gates.
-- ADR 0001 remains accepted. 2.2.0 re-declares live WebTransport activation
+- ADR 0001 remains accepted. Live WebTransport activation remains deferred
   until the maintained fork publishes the complete draft-16 server surface and
   a compatible client gate passes; `SECURITY.md` keeps the "not live"
   statement until then.
 - The pinned h1spec tree still has no license notice. The previous MIT
   attribution is unverified; the release owner must resolve it before
   publication ([THIRD_PARTY_NOTICES.md](https://github.com/farbenbuilds/uWebZockets/blob/main/THIRD_PARTY_NOTICES.md)).
-- XEV-003, XEV-004, and XEV-005 are merged into `uwz/zig-0.16` and pinned at
-  `c49f6dfb83038c146232472c063e4b2681d098d8`. They repair the kqueue rearm
-  state, duplicate completion queueing, nested-submit dispatch, pending-delete
-  flush, and active-count accounting. The 2.1.6 scheduler keeps its
-  second-boundary guard until a separate fork patch normalizes libxev timer
-  timespecs. See [libxev_kqueue_findings.md](https://github.com/farbenbuilds/uWebZockets/wiki/libxev_kqueue_findings).
+- libxev carries XEV-001 through XEV-005 and XEV-009. XEV-003, XEV-004, and
+  XEV-005 repair kqueue rearm state, duplicate completion queueing,
+  nested-submit dispatch, pending-delete flush, and active-count accounting;
+  XEV-009 declares the Zig 0.17 manifest floor.
+- lsquic carries LSQ-001 and LSQ-002 plus the LSQ-023 through LSQ-028 security
+  backports for QPACK header blocks, compact receive history, callback
+  quiescence, provisional path slots, and bounded path probes. See the
+  repository ledger for commit-level evidence.
 
 ## Mirror validation in CI
 
@@ -94,9 +96,9 @@ or unrecorded fork is prohibited.
 | Ref | Role | Mutation rules | Build or pin |
 | --- | --- | --- | --- |
 | Fork mirror branch | Exact read-only mirror of the upstream default branch. | Fast-forward only. No downstream commits, merges, or tags. Repairs use the documented mirror repair. | Never build or pin. |
-| `uwz/zig-0.16` (libxev) | Downstream integration branch based on the newest upstream commit compatible with Zig 0.16.0. | Append-only from first push. Merge compatible upstream commits with `git merge --no-ff`; never force-push or rewrite history. | Pin a full 40-hex commit only. |
+| `uwz/zig-0.17` (libxev) | Downstream integration branch based on the newest upstream commit compatible with Zig 0.17.1. | Append-only from first push. Merge compatible upstream commits with `git merge --no-ff`; never force-push or rewrite history. | Pin a full 40-hex commit only. |
+| `uwz/zig-0.16` (libxev, historical) | Previous 0.16 integration branch retained for earlier release pins. | Append-only; do not merge Zig 0.17-only commits into it. | Pin a full 40-hex commit only. |
 | `uwz/main` (lsquic, h1spec) | Downstream integration branch based on the newest upstream commit compatible with the project. | Append-only from first push. Merge compatible upstream commits with `git merge --no-ff`; never force-push or rewrite history. | Pin a full 40-hex commit only. |
-| `uwz/zig-0.17` (future) | libxev integration branch for the next toolchain line. | Created during the Zig 0.17 upgrade. Do not merge 0.17-only upstream `main` into `uwz/zig-0.16`. | Pin a full 40-hex commit only. |
 
 All mirror and integration branches require protection. Only maintainers may
 push to a mirror branch; fork write access is limited to build/vendor
@@ -193,7 +195,7 @@ git merge --no-ff <compatible-upstream-commit>
 Resolve conflicts in favor of the patch ledger invariants, rebuild and test,
 then push the scratch branch, open a PR to `uwz/main`, merge after gates, and
 fetch the resulting integration commit. For libxev, use `uwz/zig-0.16` instead
-of `uwz/main` and choose only commits compatible with Zig 0.16.0.
+of `uwz/main` and choose only commits compatible with Zig 0.17.1.
 
 Integration sync runs before every dependency-changing release and within
 7 days of a compatible upstream fix that touches the event loop, QUIC/HTTP3,
