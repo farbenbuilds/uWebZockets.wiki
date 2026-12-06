@@ -194,7 +194,7 @@ git merge --no-ff <compatible-upstream-commit>
 
 Resolve conflicts in favor of the patch ledger invariants, rebuild and test,
 then push the scratch branch, open a PR to `uwz/main`, merge after gates, and
-fetch the resulting integration commit. For libxev, use `uwz/zig-0.16` instead
+fetch the resulting integration commit. For libxev, use `uwz/zig-0.17` instead
 of `uwz/main` and choose only commits compatible with Zig 0.17.1.
 
 Integration sync runs before every dependency-changing release and within

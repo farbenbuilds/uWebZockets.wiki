@@ -192,8 +192,8 @@ it `.until_done`. All completions are inline members of their owning connection,
 server, transport, or engine; none is heap-allocated, and none outlives the
 storage it borrows. Only `loop.zig` inspects the libxev backend; every other
 module cancels through the backend-aware shim. Dependency provenance follows
-[dependency_forks.md](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/dependency_forks.md): libxev pins `c49f6dfb` on
-`uwz/zig-0.16`, lsquic pins `85bd081c` on `uwz/main`, and the h1spec submodule
+[dependency_forks.md](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/dependency_forks.md): libxev pins `b2b93048` on
+`uwz/zig-0.17`, lsquic pins `e0901494` on `uwz/main`, and the h1spec submodule
 pins `999ba9e8`. The former [ADR 0004](https://github.com/farbenbuilds/uWebZockets/blob/main/docs/adr/0004-windows-iocp-accept-and-queued-close.md)
 overlay and the local lsquic/h1spec patches are removed.
 
